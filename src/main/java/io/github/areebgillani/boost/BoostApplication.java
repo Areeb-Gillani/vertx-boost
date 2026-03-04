@@ -2,6 +2,7 @@ package io.github.areebgillani.boost;
 
 import io.github.areebgillani.boost.pojos.EndPointController;
 import io.github.areebgillani.boost.pojos.ServiceUnit;
+import io.github.areebgillani.boost.utils.BoosterEventBusUtils;
 import io.github.areebgillani.boost.utils.VertxClusterUtils;
 import io.vertx.config.ConfigRetriever;
 import io.vertx.config.ConfigRetrieverOptions;
@@ -241,9 +242,26 @@ public class BoostApplication extends AbstractVerticle {
             }
         }
 
+        registerEventBusCodecs();
         deployServices();
         deployHTTPServer();
         promise.complete(this);
+    }
+
+    /**
+     * Registers EventBus codecs for all @DTO annotated classes.
+     * Must be called after boost scanning and cluster initialization,
+     * but before service deployment.
+     */
+    private void registerEventBusCodecs() {
+        if (booster.getDtoClasses().isEmpty()) {
+            return;
+        }
+        BoosterEventBusUtils.addCodecForClusteredEventBus(localVertx.eventBus(), booster.getDtoClasses());
+        if (clusteredVertx != null) {
+            BoosterEventBusUtils.addCodecForClusteredEventBus(clusteredVertx.eventBus(), booster.getDtoClasses());
+        }
+        logger.info("EventBus codecs registered for " + booster.getDtoClasses().size() + " @DTO class(es)");
     }
 
     /**

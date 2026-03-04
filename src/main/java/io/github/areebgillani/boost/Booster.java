@@ -16,8 +16,10 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,6 +34,7 @@ public class Booster {
     private final ConcurrentHashMap<String, Object> controllerInstanceMap = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, List<EndPointController>> endPointControllerMap = new ConcurrentHashMap<>();
     private final List<ServiceUnit> serviceUnitList = new ArrayList<>();
+    private final Set<Class<?>> dtoClasses = new LinkedHashSet<>();
     private String basePackage;
     private final Vertx vertx;
     private final JsonObject config;
@@ -48,6 +51,7 @@ public class Booster {
         this.basePackage = basePackage;
         scanControllers();
         scanServices();
+        scanDTOs();
     }
 
     private void scanControllers() throws Exception {
@@ -162,6 +166,24 @@ public class Booster {
     }
 
     /**
+     * Scans for classes annotated with @DTO for EventBus codec registration.
+     * Validates that each class implements Serializable.
+     */
+    private void scanDTOs() {
+        Reflections reflections = new Reflections(basePackage);
+        Set<Class<?>> dtos = reflections.getTypesAnnotatedWith(DTO.class);
+
+        for (Class<?> dto : dtos) {
+            if (!Serializable.class.isAssignableFrom(dto)) {
+                logger.error("@DTO class " + dto.getName() + " must implement java.io.Serializable. Skipping codec registration.");
+                continue;
+            }
+            dtoClasses.add(dto);
+            logger.info("Registered @DTO codec class: " + dto.getSimpleName());
+        }
+    }
+
+    /**
      * Injects dependencies into a service instance.
      * Walks the class hierarchy to inject @Autowired fields from parent classes.
      */
@@ -225,6 +247,10 @@ public class Booster {
 
     public List<ServiceUnit> getServiceUnitList() {
         return serviceUnitList;
+    }
+
+    public Set<Class<?>> getDtoClasses() {
+        return dtoClasses;
     }
 
     /**
