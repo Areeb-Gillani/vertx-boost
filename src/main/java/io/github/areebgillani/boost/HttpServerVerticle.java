@@ -10,11 +10,11 @@ import io.vertx.core.AbstractVerticle;
 import io.vertx.core.http.HttpMethod;
 import io.vertx.core.http.HttpServer;
 import io.vertx.core.http.HttpServerOptions;
-import io.vertx.core.impl.logging.Logger;
-import io.vertx.core.impl.logging.LoggerFactory;
+import io.vertx.core.internal.logging.Logger;
+import io.vertx.core.internal.logging.LoggerFactory;
 import io.vertx.core.json.Json;
 import io.vertx.core.json.JsonObject;
-import io.vertx.core.net.SSLOptions;
+import io.vertx.core.net.ServerSSLOptions;
 import io.vertx.ext.web.Route;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
@@ -79,7 +79,7 @@ public class HttpServerVerticle extends AbstractVerticle {
         HttpServer httpServer = vertx.createHttpServer(getHttpOptions()).requestHandler(router);
 
         if (httpConfig.containsKey("SSL")) {
-            httpServer.updateSSLOptions(new SSLOptions(httpConfig.getJsonObject("SSL")));
+            httpServer.updateSSLOptions(new ServerSSLOptions(httpConfig.getJsonObject("SSL")));
         }
 
         int port = httpConfig.getInteger("port", 8080);

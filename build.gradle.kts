@@ -4,12 +4,13 @@ plugins {
 }
 
 group = "io.github.areebgillani"
-version = "1.1.1"
-val vertxVersion = "4.5.8"
+version = "2.0.0"
+val vertxVersion = "5.1.5"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
 }
 
 publishing {
@@ -39,5 +40,7 @@ dependencies {
     implementation("io.vertx:vertx-config:$vertxVersion")
     implementation("io.vertx:vertx-hazelcast:$vertxVersion")
     implementation("io.vertx:vertx-micrometer-metrics:$vertxVersion")
+    implementation("io.vertx:vertx-core-logging:$vertxVersion")
+    implementation("io.vertx:vertx-launcher-legacy-cli:$vertxVersion")
     implementation("io.micrometer:micrometer-registry-prometheus:1.11.5")
 }

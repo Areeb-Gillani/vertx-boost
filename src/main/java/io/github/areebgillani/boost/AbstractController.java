@@ -2,8 +2,8 @@ package io.github.areebgillani.boost;
 
 import io.vertx.core.AbstractVerticle;
 import io.vertx.core.eventbus.EventBus;
-import io.vertx.core.impl.logging.Logger;
-import io.vertx.core.impl.logging.LoggerFactory;
+import io.vertx.core.internal.logging.Logger;
+import io.vertx.core.internal.logging.LoggerFactory;
 
 public class AbstractController extends AbstractVerticle {
     public Logger logger = LoggerFactory.getLogger(this.getClass());

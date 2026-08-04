@@ -9,8 +9,8 @@ import java.io.ObjectOutput;
 import java.io.ObjectOutputStream;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.eventbus.MessageCodec;
-import io.vertx.core.impl.logging.Logger;
-import io.vertx.core.impl.logging.LoggerFactory;
+import io.vertx.core.internal.logging.Logger;
+import io.vertx.core.internal.logging.LoggerFactory;
 
 public class CustomCodec<T> implements MessageCodec<T, T> {
     Logger logger = LoggerFactory.getLogger(CustomCodec.class);

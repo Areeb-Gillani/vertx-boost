@@ -255,7 +255,7 @@ allprojects {
 #### build.gradle
 ```kotlin
 dependencies {
-  implementation ("com.github.Areeb-Gillani:vertx-boost:1.1.1")
+  implementation ("com.github.Areeb-Gillani:vertx-boost:2.0.0")
 }
 ```
 #### pom.xml
@@ -265,7 +265,7 @@ dependencies {
 	<dependency>
 	    <groupId>com.github.Areeb-Gillani</groupId>
 	    <artifactId>vertx-boost</artifactId>
-	    <version>1.1.1</version>
+	    <version>2.0.0</version>
 	</dependency>
 </dependencies>
 ```
@@ -332,26 +332,24 @@ public class ExampleController extends AbstractController{
     public String sayHiToUser(JsonObject body){
         return "Hi! " +body.getString("username");
     }
-    @PostMapping("/replyHiToUser")
-    public void replyHiToUser(JsonObject body, RoutingContext context){
-         eventBus.request("MyTopic", body, reply->{
-            if(reply.succeeded()){
-                context.json(reply.result().body());
-            }
-        });
-    }
+    @PostMapping("/replyHiToUser")
+    public void replyHiToUser(JsonObject body, RoutingContext context){
+         eventBus.<JsonObject>request("MyTopic", body)
+                 .onSuccess(reply -> context.json(reply.body()))
+                 .onFailure(context::fail);
+    }
     @PostMapping("/MyTopic")
-    public void MyTopic(JsonObject body, HttpRequest request){
-         eventBus.request("MyTopic", body, request.getResponseHandler());
-    }
+    public void MyTopic(JsonObject body, HttpRequest request){
+         request.reply(eventBus.request("MyTopic", body));
+    }
     @PostMapping("/MyTopicViaStr")
-    public void MyTopicViaStr(String body, HttpRequest request){
-         eventBus.request("MyTopicViaStr", body, request.getResponseHandler());
-    }
+    public void MyTopicViaStr(String body, HttpRequest request){
+         request.reply(eventBus.request("MyTopicViaStr", body));
+    }
     @PostMapping("/MyTopicViaClass")
-    public void MyTopicViaClass(ClassA body, HttpRequest request){
-         eventBus.request("MyTopicViaClass", body, request.getResponseHandler());
-    }
+    public void MyTopicViaClass(ClassA body, HttpRequest request){
+         request.reply(eventBus.request("MyTopicViaClass", body));
+    }
 }
 ```
 #### Note
