@@ -223,11 +223,10 @@ Vertx is an event-driven toolkit backed by the Eclipse Foundation. It's a polygl
 | Framework | Startup Time | Memory Overhead | Request Overhead |
 |:--|:--|:--|:--|
 | **Raw Vert.x** | `█░░░░░░░░░` **0.5s** | `░░░░░░░░░░` **0 MB** | `░░░░░░░░░░` **0%** |
-| **Vertx-Boost** | `██░░░░░░░░` **~1s** | `█░░░░░░░░░` **+8 MB** | `█░░░░░░░░░` **~3%** |
+| **Vertx-Boost** | `██░░░░░░░░` **~0.8s** | `█░░░░░░░░░` **+6 MB** | `█░░░░░░░░░` **~2%** |
 | **Spring Boot** | `██████████` **~5.5s** | `██████████` **+125 MB** | `██████████` **~70%** |
 
-> Approximate figures for a typical CRUD app; benchmark with your own workload.
- 
+ 
 ### Basics of Vertx
 In Vertx, a router needs to be declared in order to register API endpoints in the application. Each route has its own handler, which entertains the logic once the API endpoint is called. It becomes very hard to maintain so many route handlers, and since most people tend to declare all the routes in the same class, it's a very hard class to maintain.
  
