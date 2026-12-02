@@ -5,7 +5,7 @@ plugins {
 
 group = "io.github.areebgillani"
 version = "2.0.0"
-val vertxVersion = "5.1.5"
+val vertxVersion = "5.1.10"
 
 java {
     toolchain {
